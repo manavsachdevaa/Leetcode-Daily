@@ -8,12 +8,23 @@ class Solution {
 
         
     }
-    public void backtrack(int[]nums,List<Integer> temp,int idx){
-        ans.add(new ArrayList<>(temp));
-        for(int i=idx;i<nums.length;i++){
-            temp.add(nums[i]);
-            backtrack(nums,temp,i+1);
-            temp.remove(temp.size()-1);
+    public void backtrack(int[]nums,List<Integer> temp,int i){
+        if(i==nums.length){
+            ans.add(new ArrayList<>(temp));
+            return;
         }
-    }
+        temp.add(nums[i]);
+        backtrack(nums,temp,i+1);
+
+        temp.remove(temp.size()-1);
+
+        backtrack(nums,temp,i+1);
+    //     ans.add(new ArrayList<>(temp));
+    //     for(int i=idx;i<nums.length;i++){
+    //         temp.add(nums[i]);
+    //         backtrack(nums,temp,i+1);
+    //         temp.remove(temp.size()-1);
+    //     }
+    // }
+}
 }
